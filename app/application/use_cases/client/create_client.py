@@ -9,7 +9,7 @@ class CreateClientUseCase:
 
     def execute(self, data: CreateClientRequest) -> Client:
         new_client = Client(
-            id=0, name=data.name, email=data.email, tax_number=data.tax_number
+            name=data.name, email=data.email, tax_number=data.tax_number
         )
 
         client = self.client_repository.create(new_client)
