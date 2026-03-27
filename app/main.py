@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.presentation.routes import client_router
+from app.presentation.routes import client_router, order_router
 
 app = FastAPI(
     title="Demo eCommerce API",
@@ -9,3 +9,4 @@ app = FastAPI(
 )
 
 app.include_router(client_router.router)
+app.include_router(order_router.router)

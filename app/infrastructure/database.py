@@ -5,5 +5,5 @@ from app.domain.entities.product import Product
 
 clients_db: list[Client] = []
 products_db: list[Product] = []
-orders_db: list[Order]
+orders_db: list[Order] = []
 carts_db: dict[int, Cart] = {}
