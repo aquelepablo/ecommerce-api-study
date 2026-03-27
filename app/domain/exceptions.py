@@ -26,3 +26,8 @@ class OrderAlreadyCanceledError(Exception):
 class ClientNotFoundError(Exception):
     def __init__(self, message: str = "Cliente não encontrado.") -> None:
         super().__init__(message)
+
+
+class ProductNotFoundError(Exception):
+    def __init__(self, message: str = "Produto não encontrado.") -> None:
+        super().__init__(message)
