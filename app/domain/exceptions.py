@@ -13,6 +13,13 @@ class CartItemNotFoundError(Exception):
         super().__init__(message)
 
 
+class CartItemAdjustError(Exception):
+    def __init__(
+        self, message: str = "Variação de quantidade do produto inválida."
+    ) -> None:
+        super().__init__(message)
+
+
 class OrderNotFoundError(Exception):
     def __init__(self, message: str = "Ordem não encontrada.") -> None:
         super().__init__(message)
