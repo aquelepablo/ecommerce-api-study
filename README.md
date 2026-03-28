@@ -1,30 +1,86 @@
-## Arquitecture:
+# Ecommerce API Study
 
-app/
-|-- main.py
-|-- routers/
-|-- models/
-|-- schemas/
-|-- services/
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-green)
+![Status](https://img.shields.io/badge/Status-Learning%20Project-orange)
 
-- routers: endpoints
-- services: regras de negócio
-- schemas: validação / Entrada e saída da API
-- models: estrutura de dados
+This repository contains a study project built during my backend learning journey. The goal is to practice API design, project organization, and separation of responsibilities through a simple ecommerce domain.
 
-## Challenge
+## Overview
 
-Create a complete API with:
+The API was structured around four main contexts:
 
-- Clients
-- Products
-- Chart
-- Orders
+- clients
+- products
+- cart
+- orders
 
-## endpoints
+The project follows a layered organization with:
 
-- POST /clients
-- GET /clients
-- GET /clients/{id}
-- PUT /clients/{id}
-- DELETE /clients/{id}
+- `presentation`: HTTP routes and request/response schemas
+- `application`: use cases
+- `domain`: entities and domain exceptions
+- `infrastructure`: in-memory database and repositories
+
+This is still a basic version focused on learning. The main flows are implemented, but there is still room for stronger validation, error handling, tests, and persistence improvements.
+
+## Implemented Flows
+
+The project currently includes the basic API flow for:
+
+- create, list, get, and delete clients
+- create, list, get, delete, and stock update for products
+- list cart, add item, remove item, and adjust quantity
+- create, list, get, and cancel orders
+
+The application uses an in-memory fake database to keep the project simple while practicing architecture and endpoint flow end-to-end.
+
+## Repository Structure
+
+Main directories:
+
+- `app/`: application source code
+- `tests/`: automated tests
+- `docs/`: project notes and supporting documentation
+
+Important files:
+
+- `main.py`: project entry point to run the FastAPI app with Uvicorn
+- `app/main.py`: FastAPI app creation and router registration
+- `pyproject.toml`: project configuration and dependencies
+- `PROJECT_STRUCTURE.md`: quick guide to the repository layout
+
+## Environment
+
+This project uses `uv` to manage the environment and dependencies.
+
+Install dependencies with:
+
+```powershell
+uv sync
+```
+
+## Running The API
+
+Run the project with:
+
+```powershell
+uv run .\main.py
+```
+
+After starting the server, the API should be available at:
+
+- `http://127.0.0.1:8000`
+- `http://127.0.0.1:8000/docs`
+
+## Tests
+
+Run the test suite with:
+
+```powershell
+uv run pytest
+```
+
+## Project Notes
+
+This repository was built as a study exercise, but with attention to project structure and maintainability. The main learning focus was not only implementing endpoints, but also understanding how routers, schemas, use cases, repositories, and domain models connect in a layered API.
