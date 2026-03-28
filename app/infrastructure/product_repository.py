@@ -1,5 +1,5 @@
 from app.domain.entities.product import Product
-from app.domain.exceptions import ProductNotFoundError
+from app.domain.exceptions import ProductAdjustError, ProductNotFoundError
 from app.infrastructure.database import products_db
 
 _id_counter: int = 0
@@ -24,10 +24,17 @@ class ProductRepository:
                 return product
         raise ProductNotFoundError()
 
-    def update_product_quantity(self, product_id: int, quantity: int) -> Product:
+    def update_product_quantity(
+        self, product_id: int, quantity_variation: int
+    ) -> Product:
         product = self.get_by_id(product_id)
-        product.stock += quantity
-        return product
+
+        if product.stock + quantity_variation < 0:
+            raise ProductAdjustError()
+
+        else:
+            product.stock += quantity_variation
+            return product
 
     def delete(self, product_id: int) -> bool:
         for index, product in enumerate(products_db):

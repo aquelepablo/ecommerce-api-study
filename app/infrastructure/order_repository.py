@@ -30,6 +30,7 @@ class OrderRepository:
             if order.id == order_id:
                 if not order.is_canceled:
                     order.is_canceled = True
+                    return order
                 else:
                     raise OrderAlreadyCanceledError()
 

@@ -8,6 +8,13 @@ from app.application.use_cases.cart.list_cart_items import ListCartProducts
 from app.application.use_cases.cart.remove_product_from_cart import (
     RemoveProductFromCart,
 )
+from app.domain.exceptions import (
+    CartItemAdjustError,
+    CartItemAlreadyExistsError,
+    CartItemNotFoundError,
+    CartNotFoundError,
+)
+from app.presentation.docs.error_responses import build_error_response_doc
 from app.presentation.schema.cart_schema import (
     AddCartItemRequest,
     AdjustCartItemQuantityRequest,
@@ -17,7 +24,12 @@ from app.presentation.schema.cart_schema import (
 router = APIRouter(prefix="/v1/cart", tags=["Cart"])
 
 
-@router.get("/", response_model=CartResponse, summary="Listar produtos dos carrinho")
+@router.get(
+    "/",
+    response_model=CartResponse,
+    summary="Listar produtos dos carrinho",
+    responses=build_error_response_doc(CartNotFoundError),
+)
 def list_cart_products(client_id: int) -> CartResponse:
     use_case = ListCartProducts()
     cart = use_case.execute(client_id)
@@ -25,7 +37,13 @@ def list_cart_products(client_id: int) -> CartResponse:
 
 
 @router.post(
-    "/items", response_model=CartResponse, summary="Adicionar produto no carrinho"
+    "/items",
+    response_model=CartResponse,
+    summary="Adicionar produto no carrinho",
+    responses=build_error_response_doc(
+        CartItemAlreadyExistsError,
+        CartNotFoundError,
+    ),
 )
 def add_product_to_cart(client_id: int, cart_item: AddCartItemRequest) -> CartResponse:
     use_case = AddProductToCart()
@@ -37,6 +55,7 @@ def add_product_to_cart(client_id: int, cart_item: AddCartItemRequest) -> CartRe
     "/items/{product_id}",
     response_model=CartResponse,
     summary="Remover produto do carrinho",
+    responses=build_error_response_doc(CartItemNotFoundError, CartNotFoundError),
 )
 def remove_product_from_cart(client_id: int, product_id: int) -> CartResponse:
     use_case = RemoveProductFromCart()
@@ -48,6 +67,11 @@ def remove_product_from_cart(client_id: int, product_id: int) -> CartResponse:
     "/items/{product_id}",
     response_model=CartResponse,
     summary="Alterar quantidade do produto no carrinho",
+    responses=build_error_response_doc(
+        CartItemAdjustError,
+        CartItemNotFoundError,
+        CartNotFoundError,
+    ),
 )
 def adjust_product_quantity_on_cart(
     client_id: int, product_id: int, item_updated: AdjustCartItemQuantityRequest

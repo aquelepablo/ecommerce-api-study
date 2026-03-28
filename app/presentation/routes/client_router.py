@@ -1,9 +1,11 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 
 from app.application.use_cases.client.create_client import CreateClientUseCase
 from app.application.use_cases.client.delete_client import DeleteClientUseCase
 from app.application.use_cases.client.get_client import GetClientUseCase
 from app.application.use_cases.client.list_client import ListClientsUseCase
+from app.domain.exceptions import ClientNotFoundError
+from app.presentation.docs.error_responses import build_error_response_doc
 from app.presentation.schema.client_schema import ClientResponse, CreateClientRequest
 
 router = APIRouter(prefix="/v1/clients", tags=["Clients"])
@@ -17,7 +19,9 @@ def list_clients() -> list[ClientResponse]:
     return use_case.execute()
 
 
-@router.post("/", response_model=ClientResponse, summary="Criar um novo Cliente")
+@router.post(
+    "/", response_model=ClientResponse, status_code=201, summary="Criar um novo Cliente"
+)
 def create_client(body: CreateClientRequest) -> ClientResponse:
     use_case = CreateClientUseCase()
     client = use_case.execute(body)
@@ -28,6 +32,7 @@ def create_client(body: CreateClientRequest) -> ClientResponse:
     "/{client_id}",
     response_model=ClientResponse,
     summary="Obter detalhes de um Cliente",
+    responses=build_error_response_doc(ClientNotFoundError),
 )
 def get_client(client_id: int) -> ClientResponse:
     use_case = GetClientUseCase()
@@ -35,10 +40,12 @@ def get_client(client_id: int) -> ClientResponse:
     return client
 
 
-@router.delete("/{client_id}", summary="Remover um Cliente")
-def delete_client(client_id: int) -> dict[str, str]:
+@router.delete(
+    "/{client_id}",
+    status_code=204,
+    summary="Remover um Cliente",
+    responses=build_error_response_doc(ClientNotFoundError),
+)
+def delete_client(client_id: int) -> None:
     use_case = DeleteClientUseCase()
-    was_deleted = use_case.execute(client_id)
-    if not was_deleted:
-        raise HTTPException(status_code=404, detail="Cliente não encontrado")
-    return {"message": f"Cliente {client_id} removido com sucesso"}
+    use_case.execute(client_id)

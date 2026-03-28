@@ -1,5 +1,3 @@
-from http.client import HTTPException
-
 from fastapi import APIRouter
 
 from app.application.use_cases.product.create_product import CreateProductUseCase
@@ -9,6 +7,8 @@ from app.application.use_cases.product.list_product import ListProductsUseCase
 from app.application.use_cases.product.update_product_quantity import (
     UpdateProductQuantityUseCase,
 )
+from app.domain.exceptions import ProductAdjustError, ProductNotFoundError
+from app.presentation.docs.error_responses import build_error_response_doc
 from app.presentation.schema.product_schema import CreateProductRequest, ProductResponse
 
 router = APIRouter(prefix="/v1/products", tags=["Products"])
@@ -38,6 +38,7 @@ def create_product(body: CreateProductRequest) -> ProductResponse:
     "/{product_id}",
     response_model=ProductResponse,
     summary="Obter detalhes de um produto",
+    responses=build_error_response_doc(ProductNotFoundError),
 )
 def get_product(product_id: int) -> ProductResponse:
     use_case = GetProductUseCase()
@@ -49,6 +50,7 @@ def get_product(product_id: int) -> ProductResponse:
     "/{product_id}",
     response_model=ProductResponse,
     summary="Alterar quantidade do produto",
+    responses=build_error_response_doc(ProductAdjustError, ProductNotFoundError),
 )
 def update_product_quantity(product_id: int, quantity: int) -> ProductResponse:
     use_case = UpdateProductQuantityUseCase()
@@ -56,10 +58,12 @@ def update_product_quantity(product_id: int, quantity: int) -> ProductResponse:
     return product
 
 
-@router.delete("/{product_id}", summary="Remover um produto")
-def delete_product(product_id: int) -> dict[str, str]:
+@router.delete(
+    "/{product_id}",
+    status_code=204,
+    summary="Remover um produto",
+    responses=build_error_response_doc(ProductNotFoundError),
+)
+def delete_product(product_id: int) -> None:
     use_case = DeleteProductUseCase()
-    was_deleted = use_case.execute(product_id)
-    if not was_deleted:
-        raise HTTPException(status_code=404, detail="Produto não encontrado")
-    return {"message": f"Produto {product_id} removido com sucesso"}
+    use_case.execute(product_id)
