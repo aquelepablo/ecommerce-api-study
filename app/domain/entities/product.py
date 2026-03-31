@@ -7,3 +7,4 @@ class Product(BaseModel):
     description: str
     price: float
     stock: int
+    locked: bool = False

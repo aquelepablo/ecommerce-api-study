@@ -42,3 +42,14 @@ class ProductRepository:
                 del products_db[index]
                 return True
         raise ProductNotFoundError()
+
+    def remove_stock_for_order(self, product_id: int, quantity: int) -> Product:
+        return self.update_product_quantity(product_id, -quantity)
+
+    def lock_product(self, product_id: int) -> None:
+        product = self.get_by_id(product_id)
+        product.locked = True
+
+    def unlock_product(self, product_id: int) -> None:
+        product = self.get_by_id(product_id)
+        product.locked = False

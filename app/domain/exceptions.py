@@ -103,10 +103,25 @@ class ProductNotFoundError(NotFoundError):
         )
 
 
-#
 class ProductAdjustError(ValidationError):
     def __init__(self) -> None:
         super().__init__(
             message="Ajuste inválido na quantidade do produto.",
             error_code="product_adjust_invalid",
+        )
+
+
+class ProductWithInvalidQuantityError(ValidationError):
+    def __init__(self) -> None:
+        super().__init__(
+            message="Produto com quantidade inválida.",
+            error_code="product_with_invalid_quantity",
+        )
+
+
+class ProductOutOfStockError(ValidationError):
+    def __init__(self) -> None:
+        super().__init__(
+            message="Produto sem estoque suficiente.",
+            error_code="product_out_of_stock",
         )
