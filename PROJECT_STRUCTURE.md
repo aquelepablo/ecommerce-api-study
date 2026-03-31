@@ -41,6 +41,11 @@ Main schema files:
 - **product_schema.py**: product request and response models
 - **cart_schema.py**: cart request and response models
 - **order_schema.py**: order request and response models
+- **error_schema.py**: shared error response model
+
+Additional presentation support:
+
+- **docs/error_responses.py**: reusable helpers for documenting route error responses in OpenAPI
 
 ### `app/application/`
 
@@ -56,7 +61,7 @@ Application layer responsible for orchestrating use cases.
 Domain layer containing core business models and domain-level exceptions.
 
 - **entities/**: core models such as `Client`, `Product`, `Cart`, `CartItem`, `Order`, and `OrderItem`
-- **exceptions.py**: domain exceptions used across repositories and flows
+- **exceptions.py**: application/domain exceptions mapped to HTTP errors by the FastAPI handler
 
 ### `app/infrastructure/`
 
@@ -74,6 +79,25 @@ Infrastructure layer responsible for data access and in-memory persistence.
 
 Contains automated tests for the project.
 
+- **conftest.py**: shared pytest setup and API test client fixture
+- **presentation/**: route-focused tests covering the HTTP contract of the API
+
+### `docs/dev/`
+
+Development notes used during the challenge.
+
+- **mental_guide.md**: quick architecture orientation
+- **code_review_checklist.md**: self-review checklist used as review criteria
+- **code_review_report.md**: registered review findings from the current project state
+
 ## Organization Notes
 
 This repository uses a layered structure inspired by backend architecture practices. The project is intentionally simple and uses in-memory storage, but the code is organized to practice separation of concerns between presentation, application, domain, and infrastructure.
+
+The current implementation already includes:
+
+- centralized error handling in `app/main.py`
+- route-level error documentation in `presentation/routes`
+- route-focused tests in `tests/presentation`
+
+The project still uses in-memory persistence on purpose, so some business and concurrency concerns were intentionally not pushed to a full production-grade solution.
