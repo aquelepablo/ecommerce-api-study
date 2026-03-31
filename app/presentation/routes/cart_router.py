@@ -25,7 +25,7 @@ router = APIRouter(prefix="/v1/cart", tags=["Cart"])
 
 
 @router.get(
-    "/",
+    "/{client_id}",
     response_model=CartResponse,
     summary="Listar produtos dos carrinho",
     responses=build_error_response_doc(CartNotFoundError),
@@ -37,7 +37,7 @@ def list_cart_products(client_id: int) -> CartResponse:
 
 
 @router.post(
-    "/items",
+    "/{client_id}/items/",
     response_model=CartResponse,
     summary="Adicionar produto no carrinho",
     responses=build_error_response_doc(
@@ -52,7 +52,7 @@ def add_product_to_cart(client_id: int, cart_item: AddCartItemRequest) -> CartRe
 
 
 @router.delete(
-    "/items/{product_id}",
+    "/{client_id}/items/{product_id}",
     response_model=CartResponse,
     summary="Remover produto do carrinho",
     responses=build_error_response_doc(CartItemNotFoundError, CartNotFoundError),
@@ -64,7 +64,7 @@ def remove_product_from_cart(client_id: int, product_id: int) -> CartResponse:
 
 
 @router.patch(
-    "/items/{product_id}",
+    "/{client_id}/items/{product_id}",
     response_model=CartResponse,
     summary="Alterar quantidade do produto no carrinho",
     responses=build_error_response_doc(

@@ -8,9 +8,6 @@ class AddCartItemRequest(BaseModel):
     quantity: int = Field(
         ..., gt=0, description="Quantidade do produto a ser adicionada ao carrinho"
     )
-    unit_price: float = Field(
-        ..., gt=0, description="Preço unitário do produto a ser adicionado ao carrinho"
-    )
 
 
 class AdjustCartItemQuantityRequest(BaseModel):
@@ -22,7 +19,6 @@ class AdjustCartItemQuantityRequest(BaseModel):
 class CartItemResponse(BaseModel):
     product_id: int
     quantity: int
-    unit_price: float
 
     model_config = {"from_attributes": True}
 

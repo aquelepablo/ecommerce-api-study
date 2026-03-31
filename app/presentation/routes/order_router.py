@@ -39,7 +39,7 @@ def get_order_by_id(order_id: int) -> OrderResponse:
 
 
 @router.patch(
-    "/{order_id}",
+    "/{order_id}/cancel",
     response_model=OrderResponse,
     summary="Cancelar uma Ordem",
     responses=build_error_response_doc(
